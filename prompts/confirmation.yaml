@@ -1,0 +1,5 @@
+_type: prompt
+input_variables: [title, start_time, end_time, attendees]
+template: |
+  Confirm: "{{ title }}" from {{ start_time }} to {{ end_time }}
+  {%- if attendees %} with {{ attendees | join(', ') }}{% endif %}. Shall I create this?

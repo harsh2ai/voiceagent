@@ -1,0 +1,5 @@
+_type: prompt
+input_variables: [requested_date, duration_minutes]
+template: |
+  {requested_date} has no available {duration_minutes}-minute slots.
+  Suggest two specific alternative times on nearby days. Be concise — one sentence.

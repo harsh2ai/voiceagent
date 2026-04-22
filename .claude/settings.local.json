@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uv sync *)",
+      "Bash(uv run *)",
+      "Bash(curl -sf http://127.0.0.1:8765/health)",
+      "Read(//tmp/**)",
+      "Bash(pkill -f \"uvicorn voice_agent.main:app --port 8765\")",
+      "WebFetch(domain:www.npmjs.com)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:ricky0123.github.io)",
+      "WebFetch(domain:docs.vad.ricky0123.com)",
+      "WebSearch",
+      "WebFetch(domain:wiki.vad.ricky0123.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:ai.google.dev)",
+      "WebFetch(domain:developers.deepgram.com)",
+      "WebFetch(domain:docs.cartesia.ai)",
+      "Bash(uv pip *)",
+      "WebFetch(domain:altersquare.io)",
+      "WebFetch(domain:picovoice.ai)",
+      "Bash(uv add *)",
+      "Bash(uv remove *)",
+      "Bash(python -c \"import ast; ast.parse\\(open\\('src/voice_agent/pipeline/pipeline.py'\\).read\\(\\)\\)\")",
+      "Bash(python -c \"import ast; ast.parse\\(open\\('/Users/harshris/Desktop/claude_practive/voice_agent/src/voice_agent/pipeline/pipeline.py'\\).read\\(\\)\\)\")",
+      "Bash(python -c ' *)",
+      "Bash(gh api *)",
+      "Bash(python *)",
+      "Bash(pip show *)",
+      "WebFetch(domain:docs.pipecat.ai)",
+      "Bash(pip install *)",
+      "Bash(.venv/bin/pip install *)",
+      "Bash(.venv/bin/python *)",
+      "Bash(git init *)",
+      "Bash(git remote *)",
+      "Bash(git add *)"
+    ]
+  }
+}

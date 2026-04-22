@@ -1,0 +1,212 @@
+:root {
+    --bg-bubble-user: linear-gradient(135deg, #4f46e5, #7c3aed);
+    --bg-bubble-agent: rgba(255, 255, 255, 0.08);
+    --fg: #f4f5fb;
+    --fg-muted: rgba(255, 255, 255, 0.6);
+    --panel-bg: rgba(14, 12, 28, 0.55);
+    --panel-border: rgba(255, 255, 255, 0.08);
+    --accent: #a78bfa;
+    --accent-warn: #fbbf24;
+    --accent-speak: #f472b6;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    background: radial-gradient(ellipse at center, #1a1530 0%, #0a0818 60%, #050309 100%);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* Fullscreen orb canvas — sits behind everything */
+#orb {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    display: block;
+    pointer-events: none;
+}
+
+/* App overlay — chat content stacked on top of orb */
+.app {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    pointer-events: none;  /* allow orb-area clicks to pass through */
+}
+.app > * { pointer-events: auto; }  /* but keep UI interactive */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 22px;
+    background: rgba(10, 8, 24, 0.4);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--panel-border);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.status {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 0.5px solid rgba(255, 255, 255, 0.12);
+    color: var(--fg-muted);
+    font-weight: 500;
+}
+
+.status.listening { background: rgba(6, 182, 212, 0.15); border-color: rgba(6, 182, 212, 0.4); color: #67e8f9; }
+.status.processing { background: rgba(167, 139, 250, 0.18); border-color: rgba(167, 139, 250, 0.4); color: #c4b5fd; }
+.status.speaking { background: rgba(244, 114, 182, 0.18); border-color: rgba(244, 114, 182, 0.45); color: #f9a8d4; }
+.status.idle { background: rgba(255, 255, 255, 0.05); color: var(--fg-muted); }
+
+main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 780px;
+    width: 100%;
+    margin: 0 auto;
+    /* Give the orb room to breathe — chat pushes to sides via max-width */
+}
+
+main::-webkit-scrollbar { width: 6px; }
+main::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 3px; }
+
+.transcript {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.bubble {
+    max-width: 72%;
+    padding: 11px 16px;
+    border-radius: 18px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 0.5px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    animation: bubble-in 0.25s ease-out;
+}
+
+@keyframes bubble-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.bubble.user {
+    align-self: flex-end;
+    background: var(--bg-bubble-user);
+    color: #fff;
+    border-bottom-right-radius: 5px;
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+.bubble.agent {
+    align-self: flex-start;
+    background: var(--bg-bubble-agent);
+    color: var(--fg);
+    border-bottom-left-radius: 5px;
+}
+
+.event-card {
+    align-self: flex-start;
+    max-width: 72%;
+    border: 0.5px solid rgba(167, 139, 250, 0.35);
+    background: rgba(167, 139, 250, 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 14px;
+    padding: 14px 18px;
+}
+
+.event-card h3 {
+    margin: 0 0 6px 0;
+    font-size: 14px;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.event-card a {
+    color: var(--accent-speak);
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.event-card a:hover { text-decoration: underline; }
+
+.hidden { display: none; }
+
+footer {
+    padding: 16px 24px;
+    background: rgba(10, 8, 24, 0.4);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--panel-border);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
+
+.mic-button {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff;
+    border: 0.5px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 10px 22px;
+    cursor: pointer;
+    transition: transform 100ms ease, box-shadow 150ms ease, filter 150ms ease;
+    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.35);
+}
+
+.mic-button:hover { filter: brightness(1.1); box-shadow: 0 6px 24px rgba(139, 92, 246, 0.5); }
+.mic-button:active { transform: scale(0.97); }
+.mic-button.recording {
+    background: linear-gradient(135deg, #ef4444, #f472b6);
+    box-shadow: 0 4px 20px rgba(244, 114, 182, 0.45);
+    animation: pulse-rec 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse-rec {
+    0%, 100% { box-shadow: 0 4px 20px rgba(244, 114, 182, 0.45); }
+    50% { box-shadow: 0 4px 32px rgba(244, 114, 182, 0.75); }
+}
+
+.conn {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+}

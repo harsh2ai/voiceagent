@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Scheduler — Voice Agent</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <canvas id="orb"></canvas>
+
+    <div class="app">
+        <header>
+            <h1>Smart Scheduler</h1>
+            <div id="status" class="status idle">Idle</div>
+        </header>
+
+        <main>
+            <section id="transcript" class="transcript" aria-live="polite"></section>
+
+            <section id="event-card" class="event-card hidden">
+                <h3 id="event-title">Event</h3>
+                <a id="event-link" href="#" target="_blank" rel="noopener">Open in Google Calendar</a>
+            </section>
+        </main>
+
+        <footer>
+            <button id="mic-button" class="mic-button">Start Microphone</button>
+            <span id="connection-state" class="conn">disconnected</span>
+        </footer>
+    </div>
+
+    <script src="/static/orb.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>
