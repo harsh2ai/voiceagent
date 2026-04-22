@@ -1,0 +1,38 @@
+# Secrets — never bake into the image
+.env
+.env.*
+credentials/credentials.json
+credentials/token.json
+
+# Virtual environment — rebuilt inside the image
+.venv/
+venv/
+env/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*.so
+
+# Dev tooling
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+tests/
+
+# Git
+.git/
+.gitignore
+
+# Docker itself
+Dockerfile
+.dockerignore
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Logs
+logs/
+*.log

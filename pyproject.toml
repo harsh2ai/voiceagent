@@ -27,6 +27,7 @@ dependencies = [
     "pyyaml>=6.0",
     "torch>=2.11.0",
     "torchaudio>=2.11.0",
+    "pipecat-ai[silero,deepgram,cartesia,groq]>=0.0.100",
 ]
 
 [project.optional-dependencies]
